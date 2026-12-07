@@ -1,5 +1,5 @@
-<<<<<<< HEAD
-# NeoPhones: магазин смартфонів (ЛР №3, Frontend + Backend)
+
+# NeoPhones: магазин смартфонів (ЛР №4, Frontend + Backend)
 
 Комплексний проєкт: фронтенд на Vue 3 (ЛР №2) отримує каталог з PHP API, який читає дані з бази SQLite.
 
