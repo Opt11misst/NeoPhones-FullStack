@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NeoPhones: магазин смартфонів (ЛР №3, Frontend + Backend)
 
 Комплексний проєкт: фронтенд на Vue 3 (ЛР №2) отримує каталог з PHP API, який читає дані з бази SQLite.
@@ -88,3 +89,7 @@ npm run dev
 ## Примітка про розгортання
 
 GitHub Pages віддає лише статику і PHP не виконує, тому там працює тільки фронтенд. Для живого бекенду потрібен PHP-хостинг (наприклад, InfinityFree) або локальний запуск; тоді при збірці вказати `VITE_API_URL=https://ваш-домен/api npm run build`.
+=======
+# NeoPhones-FullStack
+This is extended files for neophones shop
+>>>>>>> f67dca9eaf40d464a909748ac6aeb99309847dbf
