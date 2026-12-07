@@ -1,0 +1,257 @@
+/* =========================================================
+   Глобальні стилі магазину NeoPhones (ЛР №2)
+   Стилістика з ЛР №1: бірюзовий акцент #17A398, скляна шапка,
+   м'які картки. Стилі компонентів лежать у самих .vue файлах.
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 6rem 1rem 2rem;          /* зверху місце під плаваючу шапку */
+    font-family: 'Nunito', Arial, sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #1B2230;
+    background: #F1F4F7;
+    overflow-x: hidden;               /* страховка від горизонтальної прокрутки */
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+main.content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ---------- Шапка "liquid glass" ---------- */
+.topbar {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    padding: 0.4rem;
+    background: linear-gradient(135deg,
+                rgba(255, 255, 255, 0.60),
+                rgba(255, 255, 255, 0.22));
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.70);
+    border-radius: 999px;
+    box-shadow:
+        0 12px 32px rgba(27, 34, 48, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.topbar__links {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.topbar__links a {
+    display: block;
+    padding: 0.5rem 1.1rem;
+    font-size: 1rem;
+    color: #1B2230;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background 0.2s;
+}
+
+.topbar__links a:hover,
+.topbar__links a:focus-visible {
+    background: rgba(255, 255, 255, 0.65);
+    outline: none;
+}
+
+.topbar__links a[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.75);
+    font-weight: 700;
+}
+
+.cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1.2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(27, 34, 48, 0.08);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cart-btn:hover,
+.cart-btn:focus-visible {
+    background: #fff;
+    outline: none;
+}
+
+.cart-btn__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 0.4rem;
+    font-size: 0.85rem;
+    color: #fff;
+    background: #17A398;
+    border-radius: 999px;
+}
+
+/* ---------- Заголовок ---------- */
+.page-head {
+    max-width: 760px;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+}
+
+.page-head h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2.4rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.page-head p {
+    margin: 0;
+    font-size: 1.15rem;
+    color: rgba(27, 34, 48, 0.78);
+}
+
+/* ---------- Кнопки (як у формі ЛР №1) ---------- */
+.btn {
+    padding: 0.7rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1B2230;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:focus-visible {
+    outline: 3px solid rgba(23, 163, 152, 0.45);
+    outline-offset: 3px;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn--glass {
+    background: linear-gradient(135deg,
+                rgba(255, 255, 255, 0.85),
+                rgba(255, 255, 255, 0.40));
+    border: 1px solid rgba(27, 34, 48, 0.12);
+    box-shadow:
+        0 8px 20px rgba(27, 34, 48, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.btn--primary {
+    color: #fff;
+    background: linear-gradient(135deg, #1DB8AC, #128f85);
+    border: 1px solid #128f85;
+    box-shadow:
+        0 10px 24px rgba(23, 163, 152, 0.40),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn--block {
+    width: 100%;
+}
+
+.tag {
+    padding: 0.2rem 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0f7a71;
+    background: rgba(23, 163, 152, 0.12);
+    border: 1px solid rgba(23, 163, 152, 0.30);
+    border-radius: 999px;
+}
+
+/* ---------- Мобільна версія ---------- */
+@media (max-width: 700px) {
+    body {
+        padding: 5.5rem 0.75rem 6.5rem;   /* знизу місце під кнопку оформлення */
+        font-size: 1rem;
+    }
+
+    .page-head h1 {
+        font-size: 1.9rem;
+    }
+
+    /* шапка в два рядки: меню зверху, кошик знизу */
+    body {
+        padding-top: 11rem;
+    }
+
+    .topbar {
+        flex-direction: column;
+        gap: 0.4rem;
+        padding: 0.4rem;
+        border-radius: 1.5rem;
+    }
+
+    .topbar__links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn,
+    .cart-btn {
+        transition: none !important;
+    }
+
+    .btn:hover {
+        transform: none;
+    }
+}
